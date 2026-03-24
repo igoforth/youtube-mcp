@@ -1,0 +1,70 @@
+{
+  "name": "@igoforth/youtube-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for YouTube video uploads and management via Google Domain-Wide Delegation",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Ian Goforth",
+    "email": "ian.goforth@gmail.com",
+    "url": "https://ian.goforth.systems/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/igoforth/youtube-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/igoforth/youtube-mcp/issues"
+  },
+  "homepage": "https://github.com/igoforth/youtube-mcp#readme",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "youtube",
+    "google",
+    "upload",
+    "domain-wide-delegation",
+    "claude"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "youtube-mcp": "./dist/index.mjs"
+  },
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./register": {
+      "types": "./dist/register.d.mts",
+      "import": "./dist/register.mjs"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm run build"
+  },
+  "dependencies": {
+    "@igoforth/youtube-api": "^0.1.0",
+    "@modelcontextprotocol/sdk": "^1.24.3",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.4",
+    "tsdown": "^0.18.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.1"
+  }
+}
